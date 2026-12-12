@@ -32,7 +32,9 @@ CSS = """
 /* Typography and page spacing */
 .stApp, .stApp p, .stApp label, .stApp input, .stApp textarea,
 .stApp button, .stApp [data-baseweb="select"] { font-family: var(--cg-sans); }
-.stMainBlockContainer, .block-container { max-width: 1120px; padding-top: 2.5rem; padding-bottom: 4rem; }
+/* Streamlit Cloud draws a fixed ~3.75rem header over the page, so leave room beneath it. */
+.stMainBlockContainer, .block-container { max-width: 1120px; padding-top: calc(3.75rem + 1.5rem); padding-bottom: 4rem; }
+header[data-testid="stHeader"] { background: transparent; }
 footer { visibility: hidden; }
 /* Hide the empty element that holds this <style> block so it adds no gap. */
 div[data-testid="stElementContainer"]:has(style) { display: none; }
@@ -53,8 +55,8 @@ section[data-testid="stSidebar"] .cg-side-sub { margin: .2rem 0 1rem; opacity: .
   min-height: 2.6rem; transition: border-color .15s ease, background-color .15s ease, box-shadow .15s ease; }
 .stButton > button:hover, .stDownloadButton > button:hover { border-color: var(--cg-accent); }
 .cg-btn { width: 100%; min-height: 2.6rem; padding: .4rem .9rem; border-radius: .6rem;
-  border: 1px solid var(--cg-line); background: transparent; color: inherit; font: inherit; cursor: pointer;
-  transition: border-color .15s ease, color .15s ease; }
+  border: 1px solid var(--cg-line); background: transparent; color: inherit; font: inherit;
+  font-size: .875rem; cursor: pointer; transition: border-color .15s ease, color .15s ease; }
 .cg-btn:hover { border-color: var(--cg-accent); color: var(--cg-accent-text); }
 .cg-chip { padding: .2rem .75rem; border-radius: 999px; border: 1px solid var(--cg-line);
   background: transparent; color: inherit; font: inherit; font-size: .82rem; cursor: pointer; opacity: .8;
@@ -63,8 +65,7 @@ section[data-testid="stSidebar"] .cg-side-sub { margin: .2rem 0 1rem; opacity: .
 .cg-btn:focus-visible, .cg-chip:focus-visible { outline: 2px solid var(--cg-accent); outline-offset: 2px; }
 
 /* Action toolbar */
-.st-key-toolbar { border: 1px solid var(--cg-line); background: var(--cg-soft);
-  border-radius: var(--cg-radius); padding: .6rem; }
+.st-key-toolbar { border: 1px solid var(--cg-line); border-radius: var(--cg-radius); padding: .6rem; }
 
 /* Metadata badges */
 .cg-badges { display: flex; flex-wrap: wrap; gap: .5rem; }
