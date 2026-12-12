@@ -1,0 +1,10 @@
+# Save this file as .streamlit/config.toml next to app.py
+# No "base" is set, so the app follows the viewer's light or dark preference.
+
+[theme]
+primaryColor = "#0B7A6C"
+baseRadius = "large"
+showSidebarBorder = true
+
+[client]
+toolbarMode = "minimal"
